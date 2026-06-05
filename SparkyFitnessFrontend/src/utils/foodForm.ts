@@ -86,6 +86,24 @@ export const sanitizeGlycemicIndexFrontend = (
   return gi as GlycemicIndex;
 };
 
+export function appendMissingCustomNutrients(
+  visibleNutrients: string[],
+  customNutrients?: { name?: string | null }[] | null
+): string[] {
+  const nextVisibleNutrients = [...visibleNutrients];
+  const visibleSet = new Set(nextVisibleNutrients);
+
+  customNutrients?.forEach((nutrient) => {
+    const name = nutrient.name?.trim();
+    if (!name || visibleSet.has(name)) return;
+
+    visibleSet.add(name);
+    nextVisibleNutrients.push(name);
+  });
+
+  return nextVisibleNutrients;
+}
+
 export function createDefaultFormVariant(
   customNutrients?: { name: string }[],
   overrides: Partial<FormFoodVariant> = {}

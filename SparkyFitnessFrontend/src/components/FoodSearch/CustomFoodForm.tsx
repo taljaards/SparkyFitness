@@ -18,6 +18,7 @@ import { useActiveAIService } from '@/hooks/AI/useAIServiceSettings';
 import { useUserAiConfigAllowed } from '@/hooks/AI/useUserAiConfigAllowed';
 import { UNIT_GROUPS } from '@/constants/foodForm';
 import { deriveSavedAiUnits } from '@/utils/foodAiUnits';
+import { appendMissingCustomNutrients } from '@/utils/foodForm';
 import { getConversionFactor } from '@workspace/shared';
 
 interface CustomFoodFormProps {
@@ -91,11 +92,15 @@ const CustomFoodForm = ({
   const foodDatabasePreferences = nutrientDisplayPreferences.find(
     (p) => p.view_group === 'food_database' && p.platform === platform
   );
-  const visibleNutrients =
-    passedVisibleNutrients ||
+  const preferredVisibleNutrients =
+    passedVisibleNutrients ??
     (foodDatabasePreferences
       ? foodDatabasePreferences.visible_nutrients
       : Object.keys(variants[0] || {}));
+  const visibleNutrients = appendMissingCustomNutrients(
+    preferredVisibleNutrients,
+    customNutrients
+  );
 
   // Units already SAVED as AI variants on this food. Shared across every
   // row's dropdown so the sparkle shows on the AI unit no matter which row
