@@ -49,6 +49,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<'input'>>(
             type="button"
             tabIndex={-1}
             disabled={props.disabled || props.readOnly}
+            aria-label="Increment value"
             className="flex flex-1 items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors border-b"
             onClick={() => handleStep('up')}
           >
@@ -58,6 +59,7 @@ const Input = React.forwardRef<HTMLInputElement, React.ComponentProps<'input'>>(
             type="button"
             tabIndex={-1}
             disabled={props.disabled || props.readOnly}
+            aria-label="Decrement value"
             className="flex flex-1 items-center justify-center hover:bg-accent hover:text-accent-foreground transition-colors"
             onClick={() => handleStep('down')}
           >

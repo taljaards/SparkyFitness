@@ -328,8 +328,7 @@ export function useCustomFoodForm({
   aiEstimatesAvailable = true,
 }: UseCustomFoodFormProps) {
   const { user } = useAuth();
-  const { energyUnit, convertEnergy, loggingLevel, autoScaleOnlineImports } =
-    usePreferences();
+  const { loggingLevel, autoScaleOnlineImports } = usePreferences();
   const isMobile = useIsMobile();
   const platform = isMobile ? 'mobile' : 'desktop';
 
@@ -678,10 +677,6 @@ export function useCustomFoodForm({
       const num = Number(value);
       metaPatch.error =
         isNaN(num) || num <= 0 ? 'Serving size must be a positive number.' : '';
-    }
-
-    if (field === 'calories' && value !== '' && typeof value === 'number') {
-      newVariant.calories = convertEnergy(value, energyUnit, 'kcal');
     }
 
     if (field === 'is_locked') {

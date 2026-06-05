@@ -124,21 +124,30 @@ export function NutrientGrid({
 
         // --- Calories ---
         if (key === 'calories') {
+          const displayValue =
+            variant.calories !== undefined
+              ? Math.round(
+                  convertEnergy(variant.calories || 0, 'kcal', energyUnit)
+                )
+              : undefined;
+
           return (
             <NutrientInput
               key="calories"
               id={gridId(variantIndex, 'calories')}
               label={`Calories (${energyUnit})`}
-              value={
-                variant.calories !== undefined
-                  ? Math.round(
-                      convertEnergy(variant.calories || 0, 'kcal', energyUnit)
-                    )
-                  : undefined
-              }
+              value={displayValue}
               step="1"
               disabled={isLocked}
-              onChange={update('calories')}
+              onChange={(value) =>
+                onUpdate(
+                  variantIndex,
+                  'calories',
+                  value === undefined
+                    ? undefined
+                    : convertEnergy(value, energyUnit, 'kcal')
+                )
+              }
             />
           );
         }
