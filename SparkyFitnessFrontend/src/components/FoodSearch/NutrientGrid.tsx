@@ -1,7 +1,6 @@
 import { EnergyUnit } from '@/contexts/PreferencesContext';
 import { UserCustomNutrient } from '@/types/customNutrient';
 import { FoodVariant } from '@/types/food';
-import { getGridClass } from '@/utils/layout';
 
 interface NutrientGridProps {
   food: Partial<FoodVariant> | null;
@@ -58,7 +57,8 @@ export const NutrientGrid = ({
 
   return (
     <div
-      className={`grid grid-cols-2 ${getGridClass(visibleNutrients.length)} gap-2 text-sm text-gray-600`}
+      className="grid gap-x-4 gap-y-1 text-sm text-gray-600"
+      style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(9rem, 1fr))' }}
     >
       {visibleNutrients.map((nutrient) => {
         const details = nutrientDetails[nutrient];
@@ -90,8 +90,8 @@ export const NutrientGrid = ({
         }
 
         return (
-          <div key={nutrient} className="whitespace-nowrap">
-            <span className={`font-medium ${details.color}`}>
+          <div key={nutrient} className="min-w-0 break-words leading-relaxed">
+            <span className={`font-medium whitespace-nowrap ${details.color}`}>
               {displayValue}
               {details.unit}
             </span>{' '}

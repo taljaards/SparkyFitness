@@ -65,10 +65,10 @@ const FoodResultCard = ({
       onClick={onCardClick}
     >
       <CardContent className="p-4">
-        <div className="flex justify-between items-start">
-          <div className="flex-1">
-            <div className="flex items-center space-x-2 mb-2">
-              <h3 className="font-medium">{item.name}</h3>
+        <div className="flex justify-between items-start gap-3">
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center flex-wrap gap-2 mb-2">
+              <h3 className="font-medium min-w-0 break-words">{item.name}</h3>
               {isFood && foodItem.brand && (
                 <Badge variant="secondary" className="text-xs">
                   {foodItem.brand}
@@ -166,7 +166,7 @@ const FoodResultCard = ({
                 e.stopPropagation();
                 onEditClick();
               }}
-              className="ml-2"
+              className="shrink-0"
             >
               <Edit className="w-4 h-4 mr-1" />
               {t('enhancedFoodSearch.editAndAdd', 'Edit & Add')}
